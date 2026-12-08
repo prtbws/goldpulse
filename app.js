@@ -360,3 +360,23 @@ $("resetSettingsBtn").addEventListener("click", () => {
 syncSettingsInputs();
 refreshAll(false);
 setInterval(() => refreshAll(false), 60 * 1000);
+
+// PWA: register service worker & handle direct browser "Install" button
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  $("installAppBtn").classList.remove("hidden");
+});
+
+$("installAppBtn").addEventListener("click", async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  $("installAppBtn").classList.add("hidden");
+});
