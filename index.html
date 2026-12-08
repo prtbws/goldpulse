@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Market &amp; Bhopal Gold</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-left">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 17h16l-2.2-6H6.2L4 17Z" />
+            <path d="M7.5 11 9 6h6l1.5 5" />
+          </svg>
+        </div>
+        <div>
+          <h1>Live Bullion &amp; FX</h1>
+          <div class="status" id="overallStatus">
+            <span class="dot" id="statusDot"></span>
+            <span id="statusText">Loading...</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-outline" id="toggleSettingsBtn" type="button">Settings</button>
+        <button class="btn-solid" id="refreshBtn" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <section class="settings hidden" id="settingsPanel" aria-label="Bhopal Gold Settings">
+      <div class="settings-grid">
+        <label class="field">
+          <span>Import Duty (%)</span>
+          <input type="number" id="dutyInput" step="0.1" min="0" max="30" value="6.0" />
+        </label>
+        <label class="field">
+          <span>GST (%)</span>
+          <input type="number" id="gstInput" step="0.1" min="0" max="20" value="3.0" />
+        </label>
+        <label class="field">
+          <span>Bhopal Premium (&#8377;/10g)</span>
+          <input type="number" id="premiumInput" step="50" min="-5000" max="20000" value="0" />
+        </label>
+        <label class="field">
+          <span>Unit</span>
+          <select id="unitSelect">
+            <option value="10">10 Grams</option>
+            <option value="1">1 Gram</option>
+          </select>
+        </label>
+      </div>
+      <div class="settings-actions">
+        <button class="btn-text" id="resetSettingsBtn" type="button">Reset to defaults</button>
+      </div>
+    </section>
+
+    <main class="main">
+      <!-- Bhopal Gold Hero Card -->
+      <section class="card card-bhopal animate-in" style="--delay: 0ms;">
+        <div class="card-head">
+          <div class="head-with-icon">
+            <div class="icon-badge icon-gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="8" />
+                <path d="M9.5 14.5h5M10 9.5h4M12 9.5v7" />
+              </svg>
+            </div>
+            <div>
+              <span class="label">Bhopal, MP &bull; <span id="bhopalSource">goldprice.dev</span></span>
+              <h2>24K &amp; 22K Gold Price</h2>
+            </div>
+          </div>
+          <span class="pill pill-gold" id="bhopalUnitBadge">Per 10g</span>
+        </div>
+
+        <div class="gold-rows">
+          <div class="gold-row">
+            <div class="gold-row-left">
+              <div class="gold-mini-logo gold-24k-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 17h18l-2.5-7h-13L3 17Z" />
+                  <path d="M7 10l1.5-4h7L17 10" />
+                </svg>
+              </div>
+              <div>
+                <div class="karat">24 Carat (999 Pure)</div>
+                <div class="sub" id="bhopal24kPerGram">1g: &#8377;--</div>
+              </div>
+            </div>
+            <div class="val-col">
+              <div class="val" id="bhopal24kPrice">&#8377;--</div>
+              <span class="change neutral" id="bhopal24kChange">--</span>
+            </div>
+          </div>
+
+          <div class="gold-row">
+            <div class="gold-row-left">
+              <div class="gold-mini-logo gold-22k-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="7.5" />
+                  <circle cx="12" cy="12" r="3.5" />
+                </svg>
+              </div>
+              <div>
+                <div class="karat">22 Carat (916 Hallmark)</div>
+                <div class="sub" id="bhopal22kPerGram">1g: &#8377;--</div>
+              </div>
+            </div>
+            <div class="val-col">
+              <div class="val" id="bhopal22kPrice">&#8377;--</div>
+              <span class="change neutral" id="bhopal22kChange">--</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="note" id="bhopalBreakdown">
+          Fetching live India 24K/22K gold rates...
+        </div>
+      </section>
+
+      <!-- Global Rates List -->
+      <section class="card list-card animate-in" style="--delay: 90ms;" aria-label="Global Rates">
+        <!-- 1 Troy Oz Gold -->
+        <div class="rate-row">
+          <div class="rate-left">
+            <div class="icon-badge icon-gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 17h14l-2-7H7l-2 7Z" />
+                <path d="M8.5 10 10 5h4l1.5 5" />
+              </svg>
+            </div>
+            <div class="rate-info">
+              <span class="label">Gold &bull; 1 Troy Oz (XAU)</span>
+              <span class="sub" id="goldInrEquiv">In INR: &#8377;--</span>
+            </div>
+          </div>
+          <div class="rate-right">
+            <div class="val" id="goldUsdPrice">$--</div>
+            <span class="change neutral" id="goldChange">--</span>
+            <span class="source" id="goldSource">--</span>
+          </div>
+        </div>
+
+        <!-- Crude Oil -->
+        <div class="rate-row">
+          <div class="rate-left">
+            <div class="icon-badge icon-oil" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3s6 6.8 6 11a6 6 0 1 1-12 0c0-4.2 6-11 6-11Z" />
+              </svg>
+            </div>
+            <div class="rate-info">
+              <span class="label" id="oilTitle">WTI Crude Oil (1 Barrel)</span>
+              <span class="sub" id="oilInrEquiv">In INR: &#8377;--</span>
+            </div>
+          </div>
+          <div class="rate-right">
+            <div class="val" id="oilUsdPrice">$--</div>
+            <span class="change neutral" id="oilChange">--</span>
+            <span class="source" id="oilSource">--</span>
+          </div>
+        </div>
+
+        <!-- US Dollar Index -->
+        <div class="rate-row">
+          <div class="rate-left">
+            <div class="icon-badge icon-dxy" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 17l5-5 4 3 7-8" />
+                <path d="M16 7h4v4" />
+              </svg>
+            </div>
+            <div class="rate-info">
+              <span class="label">US Dollar Index (DXY)</span>
+              <span class="sub" id="dxyNote">ICE weighted basket</span>
+            </div>
+          </div>
+          <div class="rate-right">
+            <div class="val" id="dxyValue">--.--</div>
+            <span class="change neutral" id="dxyChange">--</span>
+            <span class="source" id="dxySource">--</span>
+          </div>
+        </div>
+
+        <!-- 1 USD in INR -->
+        <div class="rate-row">
+          <div class="rate-left">
+            <div class="icon-badge icon-fx" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 7h9M6 11h9M10 7a3.5 3.5 0 0 1 0 7H6l6 6" />
+              </svg>
+            </div>
+            <div class="rate-info">
+              <span class="label">1 US Dollar in INR</span>
+              <span class="sub" id="fxUpdated">Updated: --</span>
+            </div>
+          </div>
+          <div class="rate-right">
+            <div class="val" id="usdInrPrice">&#8377;--</div>
+            <span class="change neutral" id="fxChange">--</span>
+            <span class="source" id="fxSource">--</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer animate-in" style="--delay: 160ms;">
+      <div class="sync-info">
+        Last sync: <span id="lastSyncTime">--</span>
+      </div>
+      <div class="github-link">
+        <a href="https://github.com/prtbws" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>github.com/prtbws</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
