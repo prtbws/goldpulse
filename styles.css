@@ -660,6 +660,35 @@ button:active:not(:disabled) {
   color: var(--muted);
 }
 
+.footer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--gold-dark);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #fde68a;
+  padding: 4px 9px;
+  min-height: 26px;
+  border-radius: 999px;
+}
+
+.share-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.share-btn:hover {
+  background: #fef3c7;
+}
+
 .github-link a {
   display: inline-flex;
   align-items: center;

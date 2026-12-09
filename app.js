@@ -380,3 +380,29 @@ $("installAppBtn").addEventListener("click", async () => {
   deferredPrompt = null;
   $("installAppBtn").classList.add("hidden");
 });
+
+// Share button for live link
+$("shareBtn").addEventListener("click", async () => {
+  const shareUrl = "https://prtbws.github.io/goldpulse";
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "Gold & Macro Pulse",
+        text: "Track live 24K/22K gold prices and macro drivers:",
+        url: shareUrl,
+      });
+      return;
+    } catch {
+      // user cancelled or share failed; fall through to clipboard
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(shareUrl);
+    $("shareBtnText").textContent = "Copied!";
+    setTimeout(() => {
+      $("shareBtnText").textContent = "Share";
+    }, 1800);
+  } catch {
+    window.prompt("Copy link:", shareUrl);
+  }
+});
